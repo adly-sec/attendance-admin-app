@@ -22,4 +22,5 @@ jobs:
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create v3.1.0 AttendanceAdmin-win-x64.zip --title "Attendance Admin v3.1 (Windows)" --notes "Download AttendanceAdmin-win-x64.zip, unzip to a fixed folder, run AttendanceAdmin.exe. SmartScreen: More info, Run anyway. See README (Arabic) for first-run steps. No real data is included."
+        run: |
+          gh release create v3.1.0 AttendanceAdmin-win-x64.zip --title "Attendance Admin v3.1 (Windows)" --notes "Download AttendanceAdmin-win-x64.zip, unzip to a fixed folder, run AttendanceAdmin.exe. SmartScreen: More info, then Run anyway. No real data is included."
