@@ -1,0 +1,25 @@
+name: build-windows-release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Create icon
+        run: certutil -f -decode icon.b64 icon.png
+      - run: npm install
+      - run: npm run pack
+      - name: Package
+        run: |
+          Copy-Item README.md dist/AttendanceAdmin-win32-x64/README.md
+          Compress-Archive -Path dist/AttendanceAdmin-win32-x64 -DestinationPath AttendanceAdmin-win-x64.zip
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v3.1.0 AttendanceAdmin-win-x64.zip --title "Attendance Admin v3.1 (Windows)" --notes "Download AttendanceAdmin-win-x64.zip, unzip to a fixed folder, run AttendanceAdmin.exe. SmartScreen: More info, Run anyway. See README (Arabic) for first-run steps. No real data is included."
